@@ -1,0 +1,16 @@
+{
+  "name": "genmemory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GenMemory — family tree, family photos and AI photo restoration",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "db:init": "npm --prefix server run db:init",
+    "db:seed": "npm --prefix server run db:seed",
+    "dev": "node scripts/dev.mjs",
+    "ai": "cd ai-service && .venv\\Scripts\\python main.py",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test"
+  }
+}

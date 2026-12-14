@@ -1,0 +1,19 @@
+# Local PostgreSQL for GenMemory. Start: docker compose up -d   Stop: docker compose stop
+# "name" keeps the same Docker project (and data volume) whatever the folder is called.
+name: genmemory
+services:
+  db:
+    image: postgres:16
+    container_name: genmemory-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: genmemory
+      POSTGRES_PASSWORD: genmemory
+      POSTGRES_DB: genmemory
+    ports:
+      - "5432:5432"
+    volumes:
+      - genmemory-data:/var/lib/postgresql/data
+
+volumes:
+  genmemory-data:

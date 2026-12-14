@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+/* Dark mode follows the `dark` class on <html> (set from Settings → Appearance). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* GenMemory design tokens */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora', ui-serif, Georgia, serif;
+
+  /* forest green — primary */
+  --color-forest-50: #eef6f1;
+  --color-forest-100: #d5eadc;
+  --color-forest-200: #acd5bb;
+  --color-forest-300: #7cb993;
+  --color-forest-400: #4f996c;
+  --color-forest-500: #357d53;
+  --color-forest-600: #276441;
+  --color-forest-700: #1f5036;
+  --color-forest-800: #1a402d;
+  --color-forest-900: #143324;
+  --color-forest-950: #0b1f15;
+
+  /* mint — accents */
+  --color-mint-50: #f0fbf6;
+  --color-mint-100: #daf5e8;
+  --color-mint-200: #b5ead2;
+  --color-mint-300: #84d8b4;
+  --color-mint-400: #52bf92;
+
+  /* warm cream / beige — surfaces */
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f8f3e8;
+  --color-cream-200: #efe5d0;
+  --color-cream-300: #e2d3b2;
+
+  --shadow-soft: 0 1px 2px rgb(20 51 36 / 0.04), 0 4px 16px rgb(20 51 36 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(20 51 36 / 0.06), 0 12px 32px rgb(20 51 36 / 0.12);
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-in-left: slide-in-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-in-right: slide-in-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-scale-in: scale-in 0.18s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-forest-950 dark:bg-forest-950 dark:text-cream-100;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-forest-900/8 bg-white shadow-soft dark:border-white/10 dark:bg-forest-900;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-forest-900 dark:text-cream-100;
+  }
+  .input {
+    @apply w-full rounded-xl border border-forest-900/15 bg-white px-3.5 py-2.5 text-sm text-forest-950
+      placeholder:text-forest-900/40 transition
+      focus:border-forest-500 focus:ring-4 focus:ring-forest-500/15 focus:outline-none
+      disabled:bg-cream-100 disabled:text-forest-900/50
+      dark:border-white/15 dark:bg-forest-950 dark:text-cream-50 dark:placeholder:text-cream-100/40;
+  }
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/15;
+  }
+  .muted {
+    @apply text-forest-900/60 dark:text-cream-100/60;
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* React Flow tweaks for the family tree canvas */
+.react-flow__attribution { display: none; }
+.react-flow__node { cursor: pointer; }

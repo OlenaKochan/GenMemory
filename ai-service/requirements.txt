@@ -1,0 +1,27 @@
+# Install CPU PyTorch first (setup.ps1 does this), then: pip install -r requirements.txt
+# API
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+# image basics
+numpy
+opencv-python-headless
+pillow
+# restoration: GFPGAN + Real-ESRGAN (basicsr: see setup.ps1 for Python 3.13)
+basicsr==1.4.2
+facexlib>=0.3.0
+gfpgan==1.3.8
+realesrgan==0.3.0
+# downloading DDColor / LivePortrait weights from Hugging Face
+huggingface_hub
+safetensors
+# animation: LivePortrait (human-face mode only)
+onnx
+onnxruntime
+imageio
+imageio-ffmpeg
+pyyaml
+scipy
+scikit-image
+rich
+tqdm
